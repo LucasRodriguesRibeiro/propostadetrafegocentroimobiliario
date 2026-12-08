@@ -49,6 +49,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -59,7 +61,7 @@ body {
   background-color: var(--white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -72,6 +74,7 @@ h1, h2, h3 {
   color: var(--navy-900);
   letter-spacing: -0.028em;
   line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .container {
@@ -115,6 +118,8 @@ h1, h2, h3 {
   display: grid;
   place-items: center;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   box-shadow: 0 10px 24px rgba(4, 15, 36, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
@@ -1074,9 +1079,11 @@ h1, h2, h3 {
   border-bottom: none;
 }
 
-.deliverable-item:hover {
-  background: #f5f9ff;
-  padding-left: 62px;
+@media (hover: hover) {
+  .deliverable-item:hover {
+    background: #f5f9ff;
+    padding-left: 62px;
+  }
 }
 
 .deliverable-item::before {
@@ -1180,16 +1187,24 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE
+   RESPONSIVIDADE (TABLET & MOBILE)
    ========================================================================== */
 @media (max-width: 900px) {
+  .hero {
+    padding: 76px 0 80px;
+  }
+
   .hero-container {
     grid-template-columns: 1fr;
-    gap: 42px;
+    gap: 40px;
   }
 
   .hero-visual {
-    justify-content: flex-start;
+    justify-content: center;
+  }
+
+  .portrait-frame {
+    max-width: 340px;
   }
 
   .feedback-grid,
@@ -1207,21 +1222,141 @@ h1, h2, h3 {
   .meta-float-4,
   .meta-float-sec-1,
   .meta-float-sec-3 {
-    opacity: 0.16;
+    opacity: 0.14;
+  }
+}
+
+/* Transformação da tabela de empresas em cards empilhados sem scroll lateral */
+@media (max-width: 720px) {
+  .table-wrapper {
+    overflow-x: visible;
+  }
+
+  .clients-table,
+  .clients-table tbody,
+  .clients-table tr,
+  .clients-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .clients-table thead {
+    display: none;
+  }
+
+  .clients-table tbody tr {
+    padding: 20px 20px;
+    border-bottom: 1px solid #e6eefb;
+  }
+
+  .clients-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .clients-table tbody td {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .col-company {
+    max-width: 100%;
+  }
+
+  .col-segment {
+    white-space: normal;
+    margin-top: 12px;
+    padding-left: 116px !important;
   }
 }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
+  }
+
+  .floating-print-btn {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .floating-print-btn svg {
+    width: 18px;
+    height: 18px;
   }
 
   .hero {
-    padding: 64px 0;
+    padding: 68px 0 60px;
+  }
+
+  .hero-accent-line {
+    width: 52px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8vw, 2.45rem);
+    margin-bottom: 16px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.06rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-author {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+  }
+
+  .author-name {
+    font-size: 1.06rem;
+  }
+
+  .author-role {
+    font-size: 0.88rem;
+  }
+
+  .portrait-frame {
+    max-width: 300px;
+    padding-right: 6px;
+    padding-bottom: 8px;
+  }
+
+  .portrait-accent-border {
+    inset: 10px 0 0 10px;
+    border-radius: 22px;
+  }
+
+  .portrait-image-wrap {
+    border-radius: 20px;
   }
 
   .section {
-    padding: 64px 0;
+    padding: 56px 0;
+  }
+
+  .section-title {
+    font-size: clamp(1.38rem, 6vw, 1.72rem);
+    margin-bottom: 12px;
+  }
+
+  .section-divider {
+    width: 48px;
+    margin-bottom: 24px;
+  }
+
+  .body-text {
+    font-size: 0.98rem;
+    margin-bottom: 15px;
   }
 
   .highlight-card-blue,
@@ -1229,32 +1364,239 @@ h1, h2, h3 {
   .cycle-panel,
   .direction-banner,
   .alignment-box {
-    padding: 26px 22px;
+    padding: 24px 20px;
+    border-radius: var(--radius-md);
   }
 
-  .portfolio-panel-header,
-  .clients-table thead th,
-  .clients-table tbody td {
-    padding-left: 18px;
-    padding-right: 18px;
+  .lead-text {
+    font-size: 1.1rem;
+    line-height: 1.55;
   }
 
-  .col-segment {
-    white-space: normal;
+  .platforms-block {
+    margin-top: 26px;
+  }
+
+  .platform-card {
+    padding: 20px 18px;
+    gap: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .platform-logo-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+  }
+
+  .platform-logo-wrap svg {
+    transform: scale(0.86);
+  }
+
+  .platform-name {
+    font-size: 1rem;
+  }
+
+  .platform-desc {
+    font-size: 0.88rem;
+  }
+
+  .portfolio-panel {
+    border-radius: var(--radius-md);
+    margin: 22px 0;
+  }
+
+  .portfolio-panel-header {
+    padding: 18px 20px;
+  }
+
+  .panel-heading {
+    font-size: 0.9rem;
+  }
+
+  .clients-table tbody tr {
+    padding: 18px 18px;
   }
 
   .company-row {
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .company-logo-box {
-    width: 86px;
+    width: 88px;
     height: 56px;
+    border-radius: 12px;
   }
 
-  .portrait-accent-border {
-    inset: 10px -8px -10px 10px;
+  .company-name {
+    font-size: 1rem;
+  }
+
+  .company-desc {
+    font-size: 0.88rem;
+  }
+
+  .col-segment {
+    margin-top: 12px;
+    padding-left: 0 !important;
+  }
+
+  .segment-badge {
+    font-size: 0.8rem;
+    padding: 5px 12px;
+  }
+
+  .direction-title {
+    font-size: 0.82rem;
+  }
+
+  .direction-text {
+    font-size: 1.02rem;
+  }
+
+  .pillar-title {
+    font-size: 1.12rem;
+    margin-bottom: 16px;
+  }
+
+  .check-list {
+    gap: 11px;
+    margin-bottom: 22px;
+  }
+
+  .check-list li {
+    padding-left: 28px;
+    font-size: 0.95rem;
+  }
+
+  .check-list li::before {
+    width: 18px;
+    height: 18px;
+    top: 4px;
+  }
+
+  .pillar-note {
+    padding: 18px 18px;
+    font-size: 0.94rem;
+  }
+
+  .feedback-grid {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .feedback-card {
+    padding: 18px 18px 18px 38px;
+    font-size: 0.94rem;
+  }
+
+  .feedback-card::before {
+    left: 16px;
+    top: 25px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .cycle-panel {
+    margin-top: 24px;
+  }
+
+  .cycle-title {
+    font-size: 1.08rem;
+    margin-bottom: 14px;
+  }
+
+  .cycle-flow {
+    padding: 16px 18px;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    margin-bottom: 16px;
+  }
+
+  .cycle-conclusion {
+    font-size: 0.96rem;
+  }
+
+  .deliverables-card {
+    border-radius: var(--radius-md);
+    margin-bottom: 22px;
+  }
+
+  .deliverable-item {
+    padding: 16px 18px 16px 48px;
+    font-size: 0.95rem;
+  }
+
+  .deliverable-item::before {
+    left: 16px;
+    top: 19px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .alignment-box p {
+    font-size: 0.96rem;
+  }
+
+  .site-footer {
+    padding: 40px 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-avatar-wrap {
+    width: 66px;
+    height: 66px;
+  }
+
+  .footer-name {
+    font-size: 1.08rem;
+  }
+
+  .footer-role {
+    font-size: 0.92rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.88rem;
+  }
+
+  .meta-float-1 {
+    width: 100px;
+  }
+
+  .meta-float-3 {
+    width: 140px;
+  }
+
+  .meta-float-4 {
+    width: 62px;
+    padding: 10px 12px;
+  }
+
+  .meta-float-sec-1,
+  .meta-float-sec-3 {
+    width: 120px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero-title {
+    font-size: 1.78rem;
+  }
+
+  .platform-card {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .footer-inner {
