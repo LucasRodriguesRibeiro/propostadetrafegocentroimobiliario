@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Gestão de Tráfego Pago — Lucas Rodrigues Ribeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <button
+    type="button"
+    class="floating-print-btn"
+    id="printBtn"
+    title="Imprimir ou salvar em PDF"
+    aria-label="Imprimir ou salvar proposta em PDF"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 9 6 2 18 2 18 9"></polyline>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="8"></rect>
+    </svg>
+  </button>
+
+  <main>
+    <!-- CAPA -->
+    <header class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Ícones flutuantes sutis de Meta Ads no background -->
+      <div class="floating-meta-bg" aria-hidden="true">
+        <span class="meta-float meta-float-1">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="meta-float meta-float-2 meta-float-chip">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="meta-float meta-float-3">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="meta-float meta-float-4 meta-float-chip">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-accent-line" aria-hidden="true"></div>
+          <h1 class="hero-title">PROPOSTA DE GESTÃO DE TRÁFEGO PAGO</h1>
+          <p class="hero-subtitle">Estratégia, aquisição de clientes e resultados comerciais.</p>
+
+          <div class="hero-author">
+            <p class="author-name"><strong>Lucas Rodrigues Ribeiro</strong></p>
+            <p class="author-role">Gestor de Tráfego Pago</p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <div class="portrait-accent-border" aria-hidden="true"></div>
+            <div class="portrait-image-wrap">
+              <img
+                src="assets/lucas-rodrigues.jpg"
+                alt="Lucas Rodrigues Ribeiro"
+                class="portrait-img"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. QUEM SOU: -->
+    <section class="section section-light" id="quem-sou">
+      <div class="container doc-container">
+        <h2 class="section-title">1. QUEM SOU:</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <div class="highlight-card-blue">
+          <p class="lead-text">
+            Sou Gestor de Tráfego pago com formação em Análise e Desenvolvimento de Sistemas, MBA em Gestão de Marketing e Negócios.
+          </p>
+        </div>
+
+        <div class="platforms-block">
+          <p class="platforms-label">Domínio nas principais plataformas de tráfego pago</p>
+
+          <div class="platforms-grid">
+            <article class="platform-card">
+              <div class="platform-logo-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 80" width="44" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="metaGrad" x1="10" y1="15" x2="110" y2="66" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0081FB" />
+                      <stop offset="55%" stop-color="#0064E0" />
+                      <stop offset="100%" stop-color="#0081FB" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z"
+                    stroke="url(#metaGrad)"
+                    stroke-width="10.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M52 52 C55 48, 57.5 44, 60 40 C62.5 36, 65 32, 68 28"
+                    stroke="#0088FF"
+                    stroke-width="10.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="platform-info">
+                <h3 class="platform-name">Meta Ads</h3>
+                <p class="platform-desc">Estratégia, segmentação e gestão de campanhas no Instagram, Facebook e WhatsApp focadas em aquisição e geração de leads.</p>
+              </div>
+            </article>
+
+            <article class="platform-card">
+              <div class="platform-logo-wrap" aria-hidden="true">
+                <svg viewBox="0 0 64 60" width="38" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="13" y1="46" x2="32" y2="13" stroke="#FBBC04" stroke-width="14.5" stroke-linecap="round" />
+                  <line x1="32" y1="13" x2="51" y2="46" stroke="#4285F4" stroke-width="14.5" stroke-linecap="round" />
+                  <circle cx="13" cy="46" r="7.25" fill="#34A853" />
+                </svg>
+              </div>
+              <div class="platform-info">
+                <h3 class="platform-name">Google Ads</h3>
+                <p class="platform-desc">Estruturação e otimização de campanhas para captar pessoas com intenção ativa de busca e transformar cliques em oportunidades comerciais.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPERIÊNCIA COM EMPRESAS E SEGMENTOS -->
+    <section class="section section-tinted" id="experiencia">
+      <div class="container doc-container">
+        <h2 class="section-title">2. EXPERIÊNCIA COM EMPRESAS E SEGMENTOS</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <p class="body-text">
+          Ao longo da minha trajetória profissional, tive a oportunidade de trabalhar com empresas de diferentes segmentos, desenvolvendo estratégias de marketing digital, gestão de tráfego pago e campanhas voltadas à aquisição de clientes.
+        </p>
+
+        <div class="portfolio-panel">
+          <div class="portfolio-panel-header">
+            <h3 class="panel-heading">EMPRESAS E SEGMENTOS ATENDIDOS</h3>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="clients-table">
+              <thead>
+                <tr>
+                  <th scope="col">Empresa</th>
+                  <th scope="col">Segmento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box logo-bahia-prev">
+                        <img src="assets/logos/bahia-prev.png" alt="Logo Bahia Prev" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Bahia Prev</span>
+                        <p class="company-desc">Campanhas de divulgação de planos, benefícios e serviços de assistência familiar, com foco em aquisição de clientes e geração de oportunidades.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Assistência familiar</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box">
+                        <img src="assets/logos/plano-prosaude.png" alt="Logo Plano ProSaúde" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Plano ProSaúde</span>
+                        <p class="company-desc">Campanhas de divulgação dos serviços e benefícios oferecidos, buscando alcançar potenciais interessados.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Assistência familiar</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box">
+                        <img src="assets/logos/otica-bom-preco.png" alt="Logo Ótica Bom Preço" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Ótica Bom Preço</span>
+                        <p class="company-desc">Campanhas comerciais para divulgação de produtos, ofertas e atração de consumidores.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Ótica e varejo</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box">
+                        <img src="assets/logos/clinica-promedsaude.png" alt="Logo Clínica PromedSaúde" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Clínica PromedSaúde</span>
+                        <p class="company-desc">Campanhas direcionadas à divulgação de serviços médicos e captação de interessados.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Saúde e serviços médicos</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box">
+                        <img src="assets/logos/cmb.png" alt="Logo CMB" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">CMB</span>
+                        <p class="company-desc">Campanhas de divulgação de serviços e especialidades médicas, com foco na geração de contatos e oportunidades de agendamento.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Clínica médica</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box logo-marretao">
+                        <img src="assets/logos/marretao.png" alt="Logo Marretão" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Marretão</span>
+                        <p class="company-desc">Campanhas comerciais para divulgação de produtos, ofertas e atração de potenciais compradores.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Materiais de construção</span></td>
+                </tr>
+                <tr>
+                  <td class="col-company">
+                    <div class="company-row">
+                      <div class="company-logo-box logo-micael-lucas">
+                        <img src="assets/logos/micael-lucas.png" alt="Logo Instrutor Autônomo Micael Lucas" class="company-logo-img" />
+                      </div>
+                      <div class="company-details">
+                        <span class="company-name">Instrutor Autônomo Micael Lucas</span>
+                        <p class="company-desc">Campanhas de divulgação dos serviços de formação de condutores e captação de interessados na primeira habilitação.</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="col-segment"><span class="segment-badge">Formação de condutores</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="body-text">
+          Essa diversidade de segmentos proporcionou experiências com diferentes públicos, comportamentos de consumo, objetivos comerciais e estratégias de aquisição.
+        </p>
+
+        <div class="direction-banner">
+          <p class="direction-title"><strong>DIFERENTES MERCADOS, UMA MESMA DIREÇÃO:</strong></p>
+          <p class="direction-text">
+            Desenvolver estratégias de aquisição, alcançar o público certo, gerar oportunidades comerciais e utilizar dados para melhorar continuamente os resultados das campanhas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMO POSSO CONTRIBUIR COM O CENTRO IMOBILIÁRIO? -->
+    <section class="section section-light" id="contribuicao">
+      <div class="container doc-container">
+        <h2 class="section-title">3. COMO POSSO CONTRIBUIR COM O CENTRO IMOBILIÁRIO?</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <p class="body-text">
+          Minha proposta é atuar diretamente na estratégia, execução e otimização das campanhas de tráfego pago, trabalhando em conjunto com a gestão de marketing e a equipe comercial.
+        </p>
+        <p class="body-text body-text-emphasis">
+          Minha atuação será concentrada em duas frentes principais:
+        </p>
+
+        <div class="pillars-stack">
+          <article class="pillar-card">
+            <h3 class="pillar-title">ESTRATÉGIA E GESTÃO DE CAMPANHAS</h3>
+
+            <ul class="check-list">
+              <li>Planejamento e estruturação de campanhas no Meta Ads e Google Ads, conforme os objetivos da empresa.</li>
+              <li>Definição de públicos, segmentações e estratégias de aquisição.</li>
+              <li>Direcionamento estratégico para criação de anúncios e desenvolvimento de copys persuasivas.</li>
+              <li>Orientação sobre formatos de criativos e abordagens comerciais para os anúncios.</li>
+              <li>Testes de diferentes públicos, ofertas e comunicações.</li>
+              <li>Monitoramento e otimização constante dos investimentos.</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <h3 class="pillar-title">GERAÇÃO E QUALIFICAÇÃO DE LEADS</h3>
+
+            <p class="pillar-intro">
+              O objetivo é atrair potenciais compradores, vendedores e pessoas interessadas nas soluções imobiliárias oferecidas pelo Centro Imobiliário.
+            </p>
+            <p class="pillar-kicker">Para isso, pretendo:</p>
+
+            <ul class="check-list">
+              <li>Desenvolver campanhas específicas para cada objetivo comercial.</li>
+              <li>Criar estratégias de captação de leads pelo WhatsApp e formulários.</li>
+              <li>Divulgar oportunidades imobiliárias com abordagens direcionadas.</li>
+              <li>Acompanhar o custo por lead e a qualidade dos contatos gerados.</li>
+              <li>Identificar quais campanhas, públicos e anúncios trazem melhores oportunidades.</li>
+            </ul>
+
+            <div class="pillar-note pillar-note-navy">
+              <p>
+                Mais importante do que gerar uma grande quantidade de contatos é entender quantos desses contatos realmente possuem potencial de conversão.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACOMPANHAMENTO, MÉTRICAS E INTEGRAÇÃO COM O COMERCIAL -->
+    <section class="section section-navy" id="integracao">
+      <div class="floating-meta-bg" aria-hidden="true">
+        <span class="meta-float meta-float-sec-1">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="meta-float meta-float-sec-2 meta-float-chip">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="meta-float meta-float-sec-3">
+          <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40 C70 24, 78 15, 89 15 C102 15, 110 29, 110 45 C110 58, 102 66, 91 66 C80 66, 71 57, 60 40 C49 23, 40 15, 29 15 C18 15, 10 29, 10 45 C10 58, 18 66, 29 66 C40 66, 49 57, 60 40 Z" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="container doc-container">
+        <h2 class="section-title section-title-light">4. ACOMPANHAMENTO, MÉTRICAS E INTEGRAÇÃO COM O COMERCIAL</h2>
+        <div class="section-divider section-divider-light" aria-hidden="true"></div>
+
+        <p class="body-text body-text-light">
+          Acredito que um dos pontos mais importantes da gestão de tráfego é acompanhar o que acontece depois que o lead chega até a empresa.
+        </p>
+        <p class="body-text body-text-light body-text-emphasis-light">
+          Por isso, considero fundamental manter uma comunicação próxima com a equipe comercial, recebendo feedbacks sobre:
+        </p>
+
+        <ul class="feedback-grid">
+          <li class="feedback-card">Quantidade de leads recebidos.</li>
+          <li class="feedback-card">Quantos contatos foram efetivamente atendidos.</li>
+          <li class="feedback-card">Quantos demonstraram interesse real.</li>
+          <li class="feedback-card">Quais oportunidades avançaram para visitas e negociações.</li>
+          <li class="feedback-card">Quais são as principais dificuldades encontradas no atendimento.</li>
+          <li class="feedback-card">Quais campanhas estão trazendo os contatos mais qualificados.</li>
+        </ul>
+
+        <p class="body-text body-text-light">
+          Com essas informações, consigo tomar decisões mais inteligentes dentro das campanhas, ajustando públicos, criativos, copys e estratégias de segmentação.
+        </p>
+
+        <div class="cycle-panel">
+          <h3 class="cycle-title">CICLO DE MELHORIA CONTÍNUA</h3>
+          <p class="cycle-flow">
+            <strong>Tráfego pago → Geração de leads → Atendimento comercial → Feedback → Análise de resultados → Otimização das campanhas.</strong>
+          </p>
+          <p class="cycle-conclusion">
+            O objetivo é aproximar cada vez mais o investimento em anúncios dos resultados comerciais da empresa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ACOMPANHAMENTO E PARTICIPAÇÃO NA EQUIPE -->
+    <section class="section section-light" id="acompanhamento">
+      <div class="container doc-container">
+        <h2 class="section-title">5. ACOMPANHAMENTO E PARTICIPAÇÃO NA EQUIPE</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <p class="body-text">
+          Minha intenção é ter uma participação ativa no desenvolvimento dos resultados da empresa.
+        </p>
+        <p class="body-text">
+          Quero estar próximo da equipe, entender as necessidades do negócio e contribuir com soluções.
+        </p>
+        <p class="body-text body-text-emphasis">
+          Minha proposta de acompanhamento inclui:
+        </p>
+
+        <div class="deliverables-card">
+          <ul class="deliverables-list">
+            <li class="deliverable-item">Monitoramento frequente das campanhas.</li>
+            <li class="deliverable-item">Análise de métricas e indicadores de desempenho.</li>
+            <li class="deliverable-item">Relatórios periódicos com resultados e oportunidades de melhoria.</li>
+            <li class="deliverable-item">Reuniões de alinhamento com marketing e comercial.</li>
+            <li class="deliverable-item">Assistência e direcionamento estratégico para campanhas.</li>
+            <li class="deliverable-item">Colaboração na criação e melhoria de copys para anúncios.</li>
+            <li class="deliverable-item">Planejamento de novos testes e oportunidades de aquisição.</li>
+          </ul>
+        </div>
+
+        <div class="alignment-box">
+          <p>
+            Acredito que, quando marketing, tráfego pago e comercial trabalham de forma integrada, conseguimos ter uma visão muito mais clara do que realmente funciona.
+          </p>
+          <p>
+            Quero que exista uma comunicação aberta, na qual os resultados das campanhas sejam discutidos e as decisões sejam tomadas com base em dados e feedbacks reais.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ASSINATURA FINAL -->
+  <footer class="site-footer">
+    <div class="container doc-container footer-inner">
+      <div class="footer-avatar-wrap">
+        <img
+          src="assets/lucas-rodrigues.jpg"
+          alt="Lucas Rodrigues Ribeiro"
+          class="footer-avatar"
+        />
+      </div>
+      <div class="footer-info">
+        <h3 class="footer-name">LUCAS RODRIGUES RIBEIRO</h3>
+        <p class="footer-role"><strong>Gestor de Tráfego Pago</strong></p>
+        <p class="footer-tagline">Estratégia, acompanhamento e foco em resultados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
